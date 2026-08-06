@@ -1,0 +1,22 @@
+{
+  "name": "science42-advanced-research-dataset-runner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pw:install": "playwright install chromium",
+    "auth:setup": "node --env-file=.env scripts/auth-setup.mjs",
+    "run:dataset": "node --env-file=.env scripts/run-advanced-research-dataset.mjs",
+    "run:ws-dataset": "node --env-file=.env scripts/run-ws-dataset.mjs",
+    "test:ws-concurrency": "node --env-file=.env scripts/test-ws-concurrency.mjs",
+    "monitor": "node scripts/monitor-dataset.mjs",
+    "monitor:ws": "node scripts/monitor-ws.mjs",
+    "test:concurrency": "node --env-file=.env scripts/test-concurrency-limit.mjs",
+    "screenshots:rebuild": "node scripts/regenerate-answer-screenshots.mjs",
+    "split:questions": "node --env-file=.env scripts/split-dataset-by-question.mjs",
+    "test:dataset": "playwright test suites/advanced-research-dataset.spec.mjs --project=chromium --workers=1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "dotenv": "^17.4.2"
+  }
+}
