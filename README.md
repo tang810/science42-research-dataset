@@ -1,8 +1,8 @@
 # Science42 AdvancedResearch 自动化采集脚本
 
-这是一个仿照 `Liwwwwwwx/science42-synthetic-monitor` 组织方式的 **Playwright 自动化项目**，而不是浏览器控制台片段：它保存登录态、用独立 Node 进程批量操作 Science42，并把采集结果与失败证据写入本地文件。
+ **Playwright 自动化项目**，：它保存登录态、用独立 Node 进程批量操作 Science42，并把采集结果与失败证据写入本地文件。
 
-项目启动器会把可写数据全部固定在当前 D 盘项目目录：`.playwright-browsers/`、`.pnpm-store/`、`.tmp/`、`shared/auth/.auth/` 和 `results/`。Codex 自带 Node.js 只从 C 盘读取，不会把本项目的缓存、登录态或结果写到 C 盘。
+项目启动器会把可写数据全部固定在当前 D 盘项目目录：`.playwright-browsers/`、`.pnpm-store/`、`.tmp/`、`shared/auth/.auth/` 和 `results/`
 
 ## 它做什么
 
@@ -15,7 +15,7 @@
 
 ## 首次安装与登录
 
-当前 Windows 环境没有全局 npm。请用项目附带启动器（它会使用 Codex 的捆绑 Node.js/pnpm）：
+当前 Windows 环境没有全局 npm。请用项目附带启动器
 
 ```powershell
 .\science42.ps1 install
