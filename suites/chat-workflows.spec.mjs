@@ -77,6 +77,8 @@ test('business entry routes are accessible', async ({ page }) => {
     { label: '无人车', path: '/zh-CN/autonomous-vehicle' },
     { label: '3D打印机', path: '/zh-CN/printer3d' }
   ]) {
+    await page.goto(`${baseUrl}/zh-CN/new-chat`, { waitUntil: 'domcontentloaded' });
+    await expectAuthenticated(page);
     await expect(page.getByRole('link', { name: destination.label, exact: true })).toBeVisible();
     await page.goto(`${baseUrl}${destination.path}`, { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveURL(new RegExp(`${destination.path}$`), { timeout: 15_000 });
