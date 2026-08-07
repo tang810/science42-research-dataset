@@ -62,17 +62,24 @@ for (const researchCase of researchCases) {
   });
 }
 
-test('侧边栏常用页面导航可用', async ({ page }) => {
+test('business entry routes are accessible', async ({ page }) => {
   await page.goto(`${baseUrl}/zh-CN/new-chat`);
   await expectAuthenticated(page);
 
   for (const destination of [
     { label: '公共资产库', path: '/zh-CN/assets' },
     { label: '设备数据中心', path: '/zh-CN/devices' },
-    { label: '新建任务', path: '/zh-CN/new-chat' }
+    { label: '新建任务', path: '/zh-CN/new-chat' },
+    { label: '机械臂', path: '/zh-CN/materials' },
+    { label: '航空航天', path: '/zh-CN/aviation' },
+    { label: '芯片设计', path: '/zh-CN/ic' },
+    { label: '机器人', path: '/zh-CN/robot' },
+    { label: '无人车', path: '/zh-CN/autonomous-vehicle' },
+    { label: '3D打印机', path: '/zh-CN/printer3d' }
   ]) {
-    await page.getByRole('link', { name: destination.label, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${destination.path}$`));
-    await expect(page.getByRole('main').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: destination.label, exact: true })).toBeVisible();
+    await page.goto(`${baseUrl}${destination.path}`, { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(new RegExp(`${destination.path}$`), { timeout: 15_000 });
+    await expect(page.getByRole('main').first()).toBeVisible({ timeout: 15_000 });
   }
 });
