@@ -44,6 +44,19 @@ Copy-Item .env.example .env
 .\science42.ps1 run
 ```
 
+## 对话流程回归测试
+
+覆盖飞行器、材料、航空发动机、机器人零部件四个研究入口，以及公共资产库、设备数据中心和新建任务的侧边栏导航。
+
+先按“首次安装与登录”保存登录态；若登录态文件不在默认位置，可在当前 PowerShell 会话指定：
+
+```powershell
+$env:XIMUALPHA_STORAGE_STATE = '.auth/user.json'
+pnpm run test:chat-workflows
+```
+
+飞行器与材料用例会发送测试消息，并以出现新的非空输出作为通过条件。AI 服务响应最长等待 120 秒，失败时自动重试一次。
+
 或以 Playwright 测试形式运行：
 
 ```powershell
